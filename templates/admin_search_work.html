@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <!-- Search form -->
+  <form method="POST" class="row g-3 mb-5">
+    <div class="col-md-5">
+      <label class="form-label">Project</label>
+      <select name="project" class="form-select" required>
+        {% for p in projects %}
+          <option value="{{ p._id }}">{{ p.name }} ({{ p.type }})</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Day number</label>
+      <input type="number" name="day" class="form-control" min="1" required>
+    </div>
+
+    <div class="col-md-2 d-flex align-items-end">
+      <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+  </form>
+
+  <!-- Results -->
+  {% if project %}
+    <h5>{{ project.name }} – Day {{ day }} ({{ date }})</h5>
+
+    {% for phase_dict in schedule %}
+      <div class="card mb-3">
+        <div class="card-header">{{ phase_dict.phase|title }}</div>
+        <div class="card-body p-0">
+          <ul class="list-group list-group-flush">
+            {% for task in phase_dict.tasks %}
+              {% set key = phase_dict.phase + '.' + loop.index0|string %}
+              {% set is_done = done.get(key, False) %}
+              <li class="list-group-item d-flex justify-content-between align-items-center
+                         {{ 'list-group-item-success' if is_done else '' }}">
+                <div>
+                  <div>{{ task.description }}</div>
+                  <small class="text-muted">{{ task.time_range }}</small>
+                </div>
+                <span class="badge bg-{{ 'success' if is_done else 'secondary' }}">
+                  {{ '✓' if is_done else '✗' }}
+                </span>
+              </li>
+            {% endfor %}
+          </ul>
+
+          {% if photos.get(phase_dict.phase) %}
+            <div class="p-2 border-top">
+              <small class="text-muted">Photos ({{ photos[phase_dict.phase]|length }})</small>
+              <div class="row g-1">
+                {% for fid in photos[phase_dict.phase] %}
+                  <div class="col-3 col-md-2">
+                    <a href="{{ url_for('serve_image', file_id=fid) }}" data-lightbox="{{ date }}-{{ phase_dict.phase }}">
+                      <img src="{{ url_for('serve_image', file_id=fid) }}" class="img-fluid rounded">
+                    </a>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  {% endif %}
+</div>
+{% endblock %}

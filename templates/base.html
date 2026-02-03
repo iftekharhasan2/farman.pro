@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="bn">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}গৃহপালিত পশু ব্যবস্থাপনা{% endblock %}</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts - Bengali & Latin -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-green: #2d6a4f;
+            --primary-light: #52b788;
+            --primary-dark: #1b4332;
+            --accent-gold: #d4a574;
+            --accent-terracotta: #c1666b;
+            --bg-cream: #faf8f5;
+            --bg-sage: #d8e2dc;
+            --text-dark: #2d3436;
+            --text-muted: #636e72;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg-cream);
+        }
+
+        /* Enhanced Navbar with organic curves */
+        .navbar-organic {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-green) 50%, var(--primary-light) 100%);
+            position: relative;
+            overflow: visible;
+        }
+
+        .navbar-organic::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: inherit;
+            clip-path: ellipse(60% 100% at 50% 0%);
+        }
+
+        /* Sophisticated glass morphism */
+        .glass-refined {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(45, 106, 79, 0.12);
+        }
+
+        /* Organic wave animation */
+        @keyframes wave {
+            0%, 100% { transform: translateY(0) scaleX(1); }
+            50% { transform: translateY(-3px) scaleX(1.02); }
+        }
+
+        .wave-animate {
+            animation: wave 4s ease-in-out infinite;
+        }
+
+        /* Refined button with depth */
+        .btn-refined {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 4px 15px rgba(45, 106, 79, 0.15);
+        }
+
+        .btn-refined::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-refined:hover::before {
+            left: 100%;
+        }
+
+        .btn-refined:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(45, 106, 79, 0.25);
+        }
+
+        /* Elegant fade entrance */
+        @keyframes fadeSlideUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0);
+            }
+        }
+
+        .fade-entrance {
+            animation: fadeSlideUp 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* Stagger animation for menu items */
+        @keyframes menuItemSlide {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .menu-item-animated {
+            animation: menuItemSlide 0.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+            opacity: 0;
+        }
+
+        /* Sidebar with elegant curve */
+        .sidebar-elegant {
+            background: linear-gradient(180deg, #ffffff 0%, #faf8f5 100%);
+            border-left: 3px solid var(--accent-gold);
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Icon containers with organic shapes */
+        .icon-organic {
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .icon-organic::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--primary-light));
+            border-radius: inherit;
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: -1;
+        }
+
+        .icon-organic:hover::before {
+            opacity: 0.2;
+        }
+
+        .icon-organic:hover {
+            transform: scale(1.05) rotate(-3deg);
+        }
+
+        /* Sophisticated menu item hover */
+        .menu-item-elegant {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .menu-item-elegant::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 4px;
+            height: 0;
+            background: linear-gradient(to bottom, var(--primary-light), var(--accent-gold));
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            transform: translateY(-50%);
+            border-radius: 0 4px 4px 0;
+        }
+
+        .menu-item-elegant:hover::before {
+            height: 100%;
+        }
+
+        .menu-item-elegant:hover {
+            padding-left: 1.5rem;
+            background: linear-gradient(90deg, rgba(82, 183, 136, 0.08) 0%, transparent 100%);
+        }
+
+        /* Custom refined scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-sage);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--primary-light), var(--primary-green));
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, var(--primary-green), var(--primary-dark));
+        }
+
+        /* Smooth transitions globally */
+        * {
+            transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* Enhanced alert with organic design */
+        .alert-organic {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            border-left: 5px solid;
+        }
+
+        .alert-organic::after {
+            content: '';
+            position: absolute;
+            right: -50px;
+            top: -50px;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        /* Floating subtle animation */
+        @keyframes floatSubtle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .float-subtle {
+            animation: floatSubtle 6s ease-in-out infinite;
+        }
+
+        /* Gradient text */
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Overlay with grain texture effect */
+        .overlay-textured {
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(82, 183, 136, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(212, 165, 116, 0.08) 0%, transparent 50%),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6));
+        }
+
+        /* Logo animation */
+        @keyframes logoBreath {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .logo-breath {
+            animation: logoBreath 3s ease-in-out infinite;
+        }
+
+        /* Enhanced focus states */
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid var(--accent-gold);
+            outline-offset: 3px;
+        }
+
+        /* Mobile menu indicator */
+        .menu-indicator {
+            position: relative;
+        }
+
+        .menu-indicator::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: width 0.3s;
+        }
+
+        .menu-indicator:hover::after {
+            width: 80%;
+        }
+
+        /* Professional shadow system */
+        .shadow-soft {
+            box-shadow: 0 2px 8px rgba(45, 106, 79, 0.08), 0 4px 16px rgba(45, 106, 79, 0.04);
+        }
+
+        .shadow-medium {
+            box-shadow: 0 4px 16px rgba(45, 106, 79, 0.12), 0 8px 24px rgba(45, 106, 79, 0.08);
+        }
+
+        .shadow-strong {
+            box-shadow: 0 8px 24px rgba(45, 106, 79, 0.15), 0 16px 40px rgba(45, 106, 79, 0.1);
+        }
+
+        /* Refined spacing */
+        .content-wrapper {
+            padding-top: 140px;
+            padding-bottom: 60px;
+        }
+
+        /* Enhanced mobile responsiveness */
+        @media (max-width: 768px) {
+            .navbar-organic::after {
+                bottom: -20px;
+                height: 20px;
+            }
+            
+            .content-wrapper {
+                padding-top: 120px;
+            }
+        }
+    </style>
+
+    {% block head %}{% endblock %}
+</head>
+
+<body class="{% block body_class %}{% endblock %}">
+
+<!-- ===== Professional Navbar ===== -->
+<nav class="navbar-organic fixed top-0 left-0 right-0 z-50">
+  <div class="container mx-auto px-4 md:px-8 lg:px-12">
+    <div class="flex items-center justify-between h-24">
+      
+      <!-- Brand Identity -->
+      <div class="flex items-center space-x-4">
+        <span class="text-4xl text-white font-bold"> <a href="/projects">FARMAN</a></span>
+        <div class="hidden sm:block">
+          <div class="text-white font-bold text-xl tracking-tight" style="font-family: 'Noto Serif Bengali', serif;">সহায়তা নম্বর</div>
+          <div class="text-white/80 text-sm font-light mt-0.5" style="font-family: 'Outfit', sans-serif;">
+            <span class="inline-flex items-center">
+              <svg class="w-3.5 h-3.5 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+              </svg>
+              01743479849
+            </span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center space-x-3">
+        <button onclick="window.location.href='{{ url_for('shop') }}'"
+                class="btn-refined px-7 py-3.5 bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-white font-bold rounded-2xl shadow-strong border-2 border-amber-300/50 hover:border-amber-200 transform hover:-translate-y-0.5">
+          <div class="flex items-center space-x-2.5">
+            <span class="tracking-wide">Shop</span>
+          </div>
+        </button>
+        <button onclick="window.location.href='{{ url_for('transport') }}'"
+                class="btn-refined px-7 py-3.5 bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-bold rounded-2xl shadow-strong border-2 border-blue-300/50 hover:border-blue-200 transform hover:-translate-y-0.5">
+          <div class="flex items-center space-x-2.5">
+            <span class="tracking-wide">Transport</span>
+          </div>
+        </button>
+        
+        <button id="menuToggle" 
+                class="btn-refined px-6 py-3 bg-white text-green-700 font-bold rounded-2xl hover:shadow-strong">
+          <div class="flex items-center space-x-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <span>মেনু</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobileMenuToggle" 
+              class="md:hidden menu-indicator p-3 text-white hover:bg-white/15 rounded-2xl backdrop-blur-sm border border-white/20">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== Refined Sidebar ===== -->
+<div id="sidebar" class="sidebar-elegant fixed top-0 right-0 h-full w-full sm:w-96 transform translate-x-full transition-transform duration-500 ease-out z-50">
+  
+  <!-- Elegant Header -->
+  <div class="relative p-8 bg-gradient-to-br from-green-600 via-green-500 to-emerald-400 overflow-hidden">
+    <!-- Decorative background elements -->
+    <div class="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full -mr-20 -mt-20 wave-animate"></div>
+    <div class="absolute bottom-0 left-0 w-32 h-32 bg-white/10 rounded-full -ml-16 -mb-16 wave-animate" style="animation-delay: 1s;"></div>
+    
+    <div class="flex items-center justify-between relative z-10">
+      <div class="flex items-center space-x-4">
+ 
+        <div>
+          <h5 class="text-white text-2xl font-bold" style="font-family: 'Noto Serif Bengali', serif;">মেনু</h5>
+          <p class="text-white/80 text-sm font-light">নেভিগেশন</p>
+        </div>
+      </div>
+      <button id="closeSidebar" 
+              class="text-white hover:bg-white/20 p-3 rounded-2xl transition-all backdrop-blur-sm hover:rotate-90 duration-300">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Navigation Menu -->
+  <div class="p-6 overflow-y-auto h-[calc(100%-168px)]">
+    <ul class="space-y-2">
+      {% if session.user_id %}
+        <li>
+          <a href="{{ url_for('projects') }}" 
+             class="menu-item-elegant menu-item-animated flex items-center space-x-4 px-4 py-4 text-gray-700 hover:text-green-600 rounded-2xl transition-all duration-300 font-medium text-base group"
+             style="animation-delay: 0.05s;">
+            <div class="icon-organic w-11 h-11 bg-gradient-to-br from-green-400 to-emerald-500 rounded-xl flex items-center justify-center text-white shadow-soft">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+            </div>
+            <span class="font-semibold">প্রকল্প</span>
+          </a>
+        </li>
+        
+        {% if session.admin %}
+        <li>
+          <a href="{{ url_for('admin_dashboard') }}" 
+             class="menu-item-elegant menu-item-animated flex items-center space-x-4 px-4 py-4 text-gray-700 hover:text-blue-600 rounded-2xl transition-all duration-300 font-medium text-base group"
+             style="animation-delay: 0.1s;">
+            <div class="icon-organic w-11 h-11 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-xl flex items-center justify-center text-white shadow-soft">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </div>
+            <span class="font-semibold">অ্যাডমিন প্যানেল</span>
+          </a>
+        </li>
+        {% endif %}
+        
+        <li class="pt-4 mt-4 border-t-2 border-gray-100">
+          <a href="{{ url_for('logout') }}" 
+             class="menu-item-elegant menu-item-animated flex items-center space-x-4 px-4 py-4 text-red-600 hover:text-red-700 rounded-2xl transition-all duration-300 font-medium text-base group"
+             style="animation-delay: 0.15s;">
+            <div class="icon-organic w-11 h-11 bg-gradient-to-br from-red-400 to-rose-500 rounded-xl flex items-center justify-center text-white shadow-soft">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+              </svg>
+            </div>
+            <span class="font-semibold">লগ-আউট</span>
+          </a>
+        </li>
+      {% else %}
+        <li>
+          <a href="{{ url_for('login') }}" 
+             class="menu-item-elegant menu-item-animated flex items-center space-x-4 px-4 py-4 text-gray-700 hover:text-green-600 rounded-2xl transition-all duration-300 font-medium text-base group"
+             style="animation-delay: 0.05s;">
+            <div class="icon-organic w-11 h-11 bg-gradient-to-br from-green-400 to-emerald-500 rounded-xl flex items-center justify-center text-white shadow-soft">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+              </svg>
+            </div>
+            <span class="font-semibold">লগ-ইন</span>
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('register') }}" 
+             class="menu-item-elegant menu-item-animated flex items-center space-x-4 px-4 py-4 text-gray-700 hover:text-blue-600 rounded-2xl transition-all duration-300 font-medium text-base group"
+             style="animation-delay: 0.1s;">
+            <div class="icon-organic w-11 h-11 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-xl flex items-center justify-center text-white shadow-soft">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+              </svg>
+            </div>
+            <span class="font-semibold">নতুন নিবন্ধন</span>
+          </a>
+        </li>
+      {% endif %}
+    </ul>
+
+    <!-- Contact Card -->
+    <div class="mt-8 p-5 bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl border-2 border-green-100 shadow-soft">
+      <div class="flex items-start space-x-3">
+        <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0 float-subtle">
+          <span class="text-xl">📞</span>
+        </div>
+        <div>
+          <p class="text-xs text-gray-600 font-medium mb-1">সহায়তা নম্বর</p>
+          <p class="text-green-700 font-bold text-lg">01743479849</p>
+          <p class="text-xs text-gray-500 mt-1">সোমবার - শুক্রবার, ৯ AM - ৬ PM</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sidebar Overlay -->
+<div id="sidebarOverlay" class="overlay-textured fixed inset-0 z-40 hidden transition-opacity duration-300"></div>
+
+<!-- ===== Main Content ===== -->
+<div class="content-wrapper container mx-auto px-4 md:px-8 lg:px-12">
+  
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert-organic fade-entrance mb-6 px-6 py-5 shadow-medium flex items-center justify-between backdrop-blur-sm
+                    {% if category == 'success' %}bg-gradient-to-r from-green-50 to-emerald-50 text-green-800 border-green-400
+                    {% elif category == 'danger' %}bg-gradient-to-r from-red-50 to-rose-50 text-red-800 border-red-400
+                    {% elif category == 'warning' %}bg-gradient-to-r from-yellow-50 to-amber-50 text-yellow-800 border-yellow-400
+                    {% else %}bg-gradient-to-r from-blue-50 to-indigo-50 text-blue-800 border-blue-400
+                    {% endif %}">
+          <div class="flex items-center space-x-4 relative z-10">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 shadow-soft
+                        {% if category == 'success' %}bg-green-100
+                        {% elif category == 'danger' %}bg-red-100
+                        {% elif category == 'warning' %}bg-yellow-100
+                        {% else %}bg-blue-100
+                        {% endif %}">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                {% if category == 'success' %}
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                {% elif category == 'danger' %}
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"/>
+                {% else %}
+                  <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"/>
+                {% endif %}
+              </svg>
+            </div>
+            <span class="font-semibold text-base">{{ message }}</span>
+          </div>
+          <button onclick="this.parentElement.style.opacity='0'; setTimeout(() => this.parentElement.remove(), 300)" 
+                  class="text-current opacity-60 hover:opacity-100 transition-all p-2 hover:bg-white/30 rounded-xl relative z-10">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"/>
+            </svg>
+          </button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</div>
+
+<!-- Professional JavaScript -->
+<script>
+  // Sidebar Management
+  const sidebar = document.getElementById('sidebar');
+  const sidebarOverlay = document.getElementById('sidebarOverlay');
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+  const closeSidebar = document.getElementById('closeSidebar');
+
+  function openSidebar() {
+    sidebar.classList.remove('translate-x-full');
+    sidebarOverlay.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    
+    // Animate menu items sequentially
+    const menuItems = sidebar.querySelectorAll('.menu-item-animated');
+    menuItems.forEach((item, index) => {
+      item.style.animationDelay = `${0.05 + (index * 0.05)}s`;
+      item.style.animation = 'menuItemSlide 0.5s cubic-bezier(0.23, 1, 0.32, 1) forwards';
+    });
+  }
+
+  function closeSidebarFunc() {
+    sidebar.classList.add('translate-x-full');
+    sidebarOverlay.classList.add('hidden');
+    document.body.style.overflow = 'auto';
+  }
+
+  if (menuToggle) menuToggle.addEventListener('click', openSidebar);
+  if (mobileMenuToggle) mobileMenuToggle.addEventListener('click', openSidebar);
+  closeSidebar.addEventListener('click', closeSidebarFunc);
+  sidebarOverlay.addEventListener('click', closeSidebarFunc);
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeSidebarFunc();
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Auto-dismiss flash messages
+  setTimeout(() => {
+    document.querySelectorAll('.fade-entrance').forEach(alert => {
+      alert.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      alert.style.opacity = '0';
+      alert.style.transform = 'translateY(-20px)';
+      setTimeout(() => alert.remove(), 500);
+    });
+  }, 5000);
+
+  // Add scroll reveal effect for content
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, observerOptions);
+
+  // Initialize animations on page load
+  document.addEventListener('DOMContentLoaded', () => {
+    // Add fade-in effect to main content blocks
+    document.querySelectorAll('.content-wrapper > *').forEach((element, index) => {
+      element.style.opacity = '0';
+      element.style.transform = 'translateY(20px)';
+      element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      
+      setTimeout(() => {
+        element.style.opacity = '1';
+        element.style.transform = 'translateY(0)';
+      }, index * 100);
+    });
+  });
+</script>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

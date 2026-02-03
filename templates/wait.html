@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}অপেক্ষা করুন — ফারমান{% endblock %}
+
+{% block content %}
+<section class="container py-5 text-center">
+  <!-- Headline -->
+  <h1 class="display-6 fw-bold text-black mb-3">
+     অপেক্ষা করুন
+  </h1>
+  <p class="fw-bold text-black mb-3">
+    আপনার প্রকল্পটি এখনও শুরু হয়নি। শুরুর দিন গণনা চলছে…
+  </p>
+ 
+  <!-- Optional back link -->
+  <div class="mb-4">
+    <a href="{{ url_for('projects') }}" class="btn btn-primary btn-lg me-3">
+      ড্যাশবোর্ডে ফিরে যান
+    </a>
+  </div>
+</section>
+{% endblock %}

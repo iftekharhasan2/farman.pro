@@ -1,0 +1,347 @@
+{% extends "base.html" %}
+{% block title %}হোম — ফারমান{% endblock %}
+
+{% block head %}
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body {
+    font-family: 'Noto Sans Bengali', sans-serif;
+}
+
+/* Hero Gradient Animation */
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.animated-gradient {
+    background: linear-gradient(-45deg, #10b981, #059669, #34d399, #6ee7b7);
+    background-size: 400% 400%;
+    animation: gradientFlow 15s ease infinite;
+}
+
+/* Floating Animation */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+.float-animation {
+    animation: float 6s ease-in-out infinite;
+}
+
+/* Fade In Up Animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Pulse Glow */
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.4); }
+    50% { box-shadow: 0 0 40px rgba(16, 185, 129, 0.6); }
+}
+
+.pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* Number Badge Animation */
+@keyframes scaleIn {
+    from { transform: scale(0) rotate(-180deg); }
+    to { transform: scale(1) rotate(0deg); }
+}
+
+.scale-in {
+    animation: scaleIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+/* Glass Effect */
+.glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Hover Transform */
+.hover-lift {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+/* Shine Effect */
+.shine {
+    position: relative;
+    overflow: hidden;
+}
+
+.shine::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+}
+
+.shine:hover::before {
+    left: 100%;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50">
+    
+    <!-- Decorative Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none opacity-30">
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-emerald-300 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/2 -left-40 w-96 h-96 bg-teal-300 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-40 right-1/3 w-96 h-96 bg-green-300 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative pt-20 pb-32 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <!-- Main Hero Card -->
+            <div class="animated-gradient rounded-3xl shadow-2xl overflow-hidden">
+                <div class="relative px-8 py-16 sm:px-12 sm:py-20 lg:px-16 lg:py-24">
+                    <!-- Decorative Pattern Overlay -->
+          
+
+                    <div class="relative z-10 text-center">
+                        <!-- Logo/Icon -->
+
+
+                        <!-- Main Title -->
+                        <h1 class="text-5xl sm:text-6xl lg:text-7xl font-black text-white mb-6 tracking-tight fade-in-up">
+                            ফারমান
+                        </h1>
+                        
+                        <!-- Subtitle -->
+                        <p class="text-xl sm:text-2xl lg:text-3xl text-emerald-50 mb-4 font-semibold fade-in-up" style="animation-delay: 0.2s;">
+                            আধুনিক কৃষি ব্যবস্থাপনা
+                        </p>
+                        
+                        <p class="text-lg sm:text-xl text-white/90 mb-12 max-w-3xl mx-auto fade-in-up" style="animation-delay: 0.3s;">
+                            সহজ ও স্মার্ট চাষাবাদের জন্য আপনার বিশ্বস্ত ডিজিটাল সঙ্গী
+                        </p>
+
+                        <!-- CTA Buttons -->
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center fade-in-up" style="animation-delay: 0.4s;">
+                            {% if 'user_id' not in session %}
+                                <a href="{{ url_for('login') }}" 
+                                   class="shine group px-10 py-4 bg-white text-emerald-600 rounded-2xl font-bold text-lg shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 inline-flex items-center space-x-3">
+                                    <svg class="w-6 h-6 group-hover:rotate-12 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+                                    </svg>
+                                    <span>লগইন করুন</span>
+                                </a>
+                                
+                                <a href="{{ url_for('register') }}" 
+                                   class="shine group px-10 py-4 bg-emerald-800/80 backdrop-blur-sm text-white rounded-2xl font-bold text-lg shadow-xl hover:shadow-2xl hover:bg-emerald-900/90 transform hover:scale-105 transition-all duration-300 inline-flex items-center space-x-3 border-2 border-white/30">
+                                    <svg class="w-6 h-6 group-hover:rotate-12 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+                                    </svg>
+                                    <span>রেজিস্ট্রেশন</span>
+                                </a>
+                            {% else %}
+                                <div class="glass-card px-8 py-5 rounded-2xl text-white text-center shadow-xl">
+                                    <p class="text-lg mb-3">✓ আপনি সফলভাবে লগইন করেছেন</p>
+                                    <a href="{{ url_for('projects') }}" 
+                                       class="inline-flex items-center space-x-2 text-emerald-100 hover:text-white font-bold transition-colors group">
+                                        <span>আপনার প্রকল্পগুলো দেখুন</span>
+                                        <svg class="w-5 h-5 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Feature Stats
+                        <div class="grid grid-cols-3 gap-6 max-w-3xl mx-auto mt-16 fade-in-up" style="animation-delay: 0.5s;">
+                            <div class="glass-card rounded-2xl p-6 hover-lift">
+                                <div class="text-4xl font-black text-white mb-2">৫০০+</div>
+                                <div class="text-emerald-100 text-2xl font-semibold">সক্রিয় ব্যবহারকারী</div>
+                            </div>
+                            <div class="glass-card rounded-2xl p-6 hover-lift">
+                                <div class="text-4xl font-black text-white mb-2">১০০০+</div>
+                                <div class="text-emerald-100 text-2xl font-semibold">সফল প্রকল্প</div>
+                            </div>
+                            <div class="glass-card rounded-2xl p-6 hover-lift">
+                                <div class="text-4xl font-black text-white mb-2">৯৮%</div>
+                                <div class="text-emerald-100 text-2xl font-semibold">সন্তুষ্টির হার</div>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Getting Started Guide -->
+    <section class="relative pb-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-16 fade-in-up">
+                <div class="inline-flex items-center space-x-3 px-6 py-3 bg-emerald-100 rounded-full mb-6">
+                    <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span class="text-emerald-700 font-bold">শুরু করা সহজ</span>
+                </div>
+                <h2 class="text-4xl sm:text-5xl font-black text-gray-800 mb-4">
+                    কীভাবে শুরু করবেন?
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    মাত্র ৭টি সহজ ধাপে আপনার কৃষি প্রকল্প পরিচালনা শুরু করুন
+                </p>
+            </div>
+
+            <!-- Steps Grid -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Step 1 -->
+                <div class="bg-white rounded-3xl p-8 shadow-lg hover-lift border-2 border-emerald-100 hover:border-emerald-300 transition-all fade-in-up group" style="animation-delay: 0.1s;">
+                    <div class="flex items-start space-x-5">
+                        <div class="flex-shrink-0">
+                            <div class="w-16 h-16 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-2xl flex items-center justify-center shadow-lg scale-in group-hover:rotate-6 transition-transform" style="animation-delay: 0.2s;">
+                                <span class="text-3xl font-black text-white">১</span>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-3">রেজিস্ট্রেশন</h3>
+                            <p class="text-gray-600 leading-relaxed">নাম, ইমেইল ও পাসওয়ার্ড দিয়ে একাউন্ট তৈরি করুন। সম্পূর্ণ বিনামূল্যে এবং নিরাপদ।</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white rounded-3xl p-8 shadow-lg hover-lift border-2 border-teal-100 hover:border-teal-300 transition-all fade-in-up group" style="animation-delay: 0.2s;">
+                    <div class="flex items-start space-x-5">
+                        <div class="flex-shrink-0">
+                            <div class="w-16 h-16 bg-gradient-to-br from-teal-400 to-teal-600 rounded-2xl flex items-center justify-center shadow-lg scale-in group-hover:rotate-6 transition-transform" style="animation-delay: 0.3s;">
+                                <span class="text-3xl font-black text-white">২</span>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-3">লগইন</h3>
+                            <p class="text-gray-600 leading-relaxed">আপনার ইমেইল ও পাসওয়ার্ড ব্যবহার করে সিস্টেমে প্রবেশ করুন।</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white rounded-3xl p-8 shadow-lg hover-lift border-2 border-green-100 hover:border-green-300 transition-all fade-in-up group" style="animation-delay: 0.3s;">
+                    <div class="flex items-start space-x-5">
+                        <div class="flex-shrink-0">
+                            <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-2xl flex items-center justify-center shadow-lg scale-in group-hover:rotate-6 transition-transform" style="animation-delay: 0.4s;">
+                                <span class="text-3xl font-black text-white">৩</span>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-3">ড্যাশবোর্ড</h3>
+                            <p class="text-gray-600 leading-relaxed">আপনার সমস্ত প্রকল্পের সারসংক্ষেপ একনজরে দেখুন।</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-white rounded-3xl p-8 shadow-lg hover-lift border-2 border-emerald-100 hover:border-emerald-300 transition-all fade-in-up group" style="animation-delay: 0.4s;">
+                    <div class="flex items-start space-x-5">
+                        <div class="flex-shrink-0">
+                            <div class="w-16 h-16 bg-gradient-to-br from-emerald-500 to-emerald-700 rounded-2xl flex items-center justify-center shadow-lg scale-in group-hover:rotate-6 transition-transform" style="animation-delay: 0.5s;">
+                                <span class="text-3xl font-black text-white">৪</span>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-3">নতুন প্রকল্প</h3>
+                            <p class="text-gray-600 leading-relaxed">প্রকল্পের নাম, ধরন, ক্রয়-তারিখ এবং শুরুর ওজন লিখুন।</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="bg-white rounded-3xl p-8 shadow-lg hover-lift border-2 border-teal-100 hover:border-teal-300 transition-all fade-in-up group" style="animation-delay: 0.5s;">
+                    <div class="flex items-start space-x-5">
+                        <div class="flex-shrink-0">
+                            <div class="w-16 h-16 bg-gradient-to-br from-teal-500 to-teal-700 rounded-2xl flex items-center justify-center shadow-lg scale-in group-hover:rotate-6 transition-transform" style="animation-delay: 0.6s;">
+                                <span class="text-3xl font-black text-white">৫</span>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-3">দৈনিক কাজ</h3>
+                            <p class="text-gray-600 leading-relaxed">চেকলিস্ট থেকে সম্পন্ন কাজে টিক চিহ্ন দিন।</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="bg-white rounded-3xl p-8 shadow-lg hover-lift border-2 border-green-100 hover:border-green-300 transition-all fade-in-up group" style="animation-delay: 0.6s;">
+                    <div class="flex items-start space-x-5">
+                        <div class="flex-shrink-0">
+                            <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-700 rounded-2xl flex items-center justify-center shadow-lg scale-in group-hover:rotate-6 transition-transform" style="animation-delay: 0.7s;">
+                                <span class="text-3xl font-black text-white">৬</span>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-3">ওজন আপডেট</h3>
+                            <p class="text-gray-600 leading-relaxed">নিয়মিত নতুন ওজন রেকর্ড করে অগ্রগতি ট্র্যাক করুন।</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 7 -->
+                <div class="md:col-span-2 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-3xl p-8 shadow-xl hover-lift border-2 border-emerald-300 transition-all fade-in-up group" style="animation-delay: 0.7s;">
+                    <div class="flex items-start space-x-5">
+                        <div class="flex-shrink-0">
+                            <div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center shadow-lg scale-in group-hover:rotate-6 transition-transform" style="animation-delay: 0.8s;">
+                                <span class="text-3xl font-black text-white">৭</span>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-white mb-3">ছবি আপলোড</h3>
+                            <p class="text-emerald-50 leading-relaxed">প্রতিটি গুরুত্বপূর্ণ ধাপের ছবি যুক্ত করে প্রকল্পের ডকুমেন্টেশন সম্পূর্ণ করুন।</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="text-center mt-16 fade-in-up" style="animation-delay: 0.8s;">
+                <div class="inline-block bg-white rounded-3xl p-10 shadow-2xl">
+                    <h3 class="text-3xl font-bold text-gray-800 mb-4">এখনই শুরু করুন</h3>
+                    <p class="text-gray-600 mb-8 text-lg">আপনার কৃষি প্রকল্প পরিচালনা আরও সহজ করে তুলুন</p>
+                    {% if 'user_id' not in session %}
+                        <a href="{{ url_for('register') }}" 
+                           class="inline-flex items-center space-x-3 px-10 py-5 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-2xl font-bold text-xl shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 group">
+                            <svg class="w-6 h-6 group-hover:rotate-12 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                            <span>বিনামূল্যে শুরু করুন</span>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

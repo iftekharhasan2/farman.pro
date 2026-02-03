@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Day {{ day }} – {{ project.name }} | Admin{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h3 class="text-white">{{ user.name }} – {{ project.name }} ({{ project.type }})</h3>
+  <p class="text-white mb-4">Day {{ day }} – {{ date }}</p>
+
+  {# --- Navigation --- #}
+  <div class="d-flex justify-content-between mb-3">
+    {% if day > 1 %}
+      <a class="btn btn-outline-light btn-sm"
+         href="{{ url_for('admin_user_days', uid=user._id, pid=project._id, day=day-1) }}">
+        &larr; Previous
+      </a>
+    {% else %}
+      <span></span>
+    {% endif %}
+    
+    {% if day < today_day %}
+      <a class="btn btn-outline-light btn-sm"
+         href="{{ url_for('admin_user_days', uid=user._id, pid=project._id, day=day+1) }}">
+        Next &rarr;
+      </a>
+    {% else %}
+      <span></span>
+    {% endif %}
+  </div>
+
+  {# --- Schedule for the single requested day --- #}
+  {% for phase_dict in schedule %}
+    <div class="card mb-3">
+      <div class="card-header">{{ phase_dict.phase|title }}</div>
+      <div class="card-body p-0">
+        <ul class="list-group list-group-flush">
+          {% for task in phase_dict.tasks %}
+            {% set key = phase_dict.phase + '.' + loop.index0|string %}
+            {% set is_done = done.get(key, False) %}
+            <li class="list-group-item d-flex justify-content-between align-items-center
+                       {{ 'list-group-item-success' if is_done else '' }}">
+              <div>
+                <div>{{ task.description }}</div>
+                <small class="text-muted">{{ task.time_range }}</small>
+              </div>
+              <span class="badge bg-{{ 'success' if is_done else 'secondary' }}">
+                {{ '✓' if is_done else '✗' }}
+              </span>
+            </li>
+          {% endfor %}
+        </ul>
+
+        {# --- Photos for this phase --- #}
+        {% if photos.get(phase_dict.phase) %}
+          <div class="p-2 border-top">
+            <small class="text-muted">Photos ({{ photos[phase_dict.phase]|length }})</small>
+            <div class="row g-1">
+              {% for fid in photos[phase_dict.phase] %}
+                <div class="col-3 col-md-2">
+                  <a href="{{ url_for('serve_image', file_id=fid) }}"
+                     data-lightbox="{{ date }}-{{ phase_dict.phase }}">
+                    <img src="{{ url_for('serve_image', file_id=fid) }}" class="img-fluid rounded">
+                  </a>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+</div>
+<!-- ===== COMMENTS ===== -->
+<div class="container mt-4">
+  <div class="card mb-3">
+    <div class="card-header text-white fw-semibold border-0 rounded-top"
+         style="background: linear-gradient(135deg, #00838f 0%, #26a69a 100%);">
+      Comments by user for {{ date }}
+    </div>
+    <div class="card-body">
+      {% set comments = project.get('comments', {}).get(date, []) %}
+      {% if comments %}
+        <ul class="list-unstyled mb-3">
+          {% for c in comments %}
+            <li class="mb-2 p-2 border rounded bg-light">
+              <small class="text-muted">{{ c.timestamp }}</small><br>
+              {{ c.text }}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted small mb-3">No comments for this day.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

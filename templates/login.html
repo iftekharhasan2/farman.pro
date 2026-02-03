@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+
+{% block title %}লগইন{% endblock %}
+
+{% block head %}
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Noto Sans Bengali', sans-serif;
+}
+
+/* Gradient Animation */
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.animated-bg {
+    background: linear-gradient(
+        -45deg,
+        #000000,
+        #0f1f1a,
+        #286047,
+        #1b3f32,
+        #000000
+    );
+    background-size: 400% 400%;
+    animation: gradientFlow 16s ease infinite;
+}
+
+/* Float Animation */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.float-slow {
+    animation: float 6s ease-in-out infinite;
+}
+
+/* Fade In */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.9s ease-out forwards;
+}
+
+/* Glow Effect */
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 30px rgba(40, 96, 71, 0.45),
+                    0 0 60px rgba(40, 96, 71, 0.25);
+    }
+    50% {
+        box-shadow: 0 0 55px rgba(40, 96, 71, 0.65),
+                    0 0 95px rgba(40, 96, 71, 0.35);
+    }
+}
+
+.glow-card {
+    animation: pulseGlow 3.2s ease-in-out infinite;
+}
+
+/* Input Focus */
+.input-modern:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(40, 96, 71, 0.35);
+}
+
+/* Glass Effect */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(18px);
+}
+
+/* Button Ripple */
+.ripple-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Shine Text */
+@keyframes shine {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+.shine-text {
+    background: linear-gradient(90deg, #f3f9f6, #4fb48c, #fafdfc);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 3s linear infinite;
+}
+</style>
+{% endblock %}
+
+{% block body_class %}animated-bg{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center px-4 relative overflow-hidden">
+
+    <!-- Decorative Background -->
+    <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute top-20 right-10 w-72 h-72 bg-white/10 rounded-full blur-3xl float-slow"></div>
+        <div class="absolute bottom-20 left-10 w-96 h-96 bg-white/10 rounded-full blur-3xl float-slow" style="animation-delay:1.5s;"></div>
+    </div>
+
+    <div class="w-full max-w-md z-10">
+
+        <!-- Logo -->
+        <div class="text-center mb-8 fade-in-up">
+            <h1 class="text-4xl font-black text-white ">ফারমান</h1>
+            <p class="text-white/80">আপনার অ্যাকাউন্টে প্রবেশ করুন</p>
+        </div>
+
+        <!-- Card -->
+        <div class="glass-effect rounded-3xl shadow-2xl glow-card fade-in-up">
+
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-[#286047] to-[#1b3f32] px-8 py-6 rounded-t-3xl">
+                <h2 class="text-2xl font-bold text-white">লগইন করুন</h2>
+                <p class="text-white/80 text-sm">কৃষি ড্যাশবোর্ড</p>
+            </div>
+
+            <!-- Form -->
+            <div class="px-8 py-8">
+                <form method="post" class="space-y-6">
+
+                    <!-- Phone -->
+                    <div>
+                        <label class="font-bold text-gray-700">ফোন নম্বর</label>
+                        <input type="text" name="phone"
+                            class="input-modern w-full px-4 py-3 border-2 rounded-xl
+                                   focus:border-[#286047] focus:outline-none"
+                            placeholder="01XXXXXXXXX" required>
+                    </div>
+
+                    <!-- Password -->
+                    <div>
+                        <label class="font-bold text-gray-700">পাসওয়ার্ড</label>
+                        <input type="password" name="password" id="password"
+                            class="input-modern w-full px-4 py-3 border-2 rounded-xl
+                                   focus:border-[#286047] focus:outline-none"
+                            placeholder="••••••••" required>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit"
+                        class="ripple-btn w-full py-4 rounded-xl text-white font-bold text-lg
+                               bg-gradient-to-r from-[#286047] via-[#2f7a5c] to-[#1b3f32]
+                               hover:scale-105 transition-all duration-300">
+                        লগইন করুন
+                    </button>
+
+                </form>
+
+                <!-- Register -->
+                <p class="text-center mt-6 text-gray-600">
+                    নতুন ব্যবহারকারী?
+                    <a href="{{ url_for('register') }}" class="text-[#286047] font-bold hover:underline">
+                        নিবন্ধন করুন
+                    </a>
+                </p>
+
+                <!-- Security -->
+                <div class="mt-6 flex justify-center items-center text-sm text-gray-500">
+                    🔒 সুরক্ষিত সংযোগ
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}নতুন প্রকল্প{% endblock %}
+
+{% block head %}
+<style>
+/* Animated gradient background */
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.animated-bg {
+    background: linear-gradient(270deg, #22723f, #1b8341, #0b5a28);
+    background-size: 500% 500%;
+    animation: bgMove 12s ease infinite;
+}
+
+/* Floating card animation */
+@keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+.float-card {
+    animation: floatCard 4s ease-in-out infinite;
+}
+
+/* Fade up animation */
+@keyframes fadeUp {
+    from { 
+        opacity: 0; 
+        transform: translateY(25px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+.fade-up {
+    animation: fadeUp 0.7s ease;
+}
+</style>
+{% endblock %}
+
+{% block body_class %}animated-bg min-h-screen{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-center py-12 px-4">
+    <div class="w-full max-w-2xl">
+        <div class="bg-white rounded-3xl shadow-2xl fade-up float-card overflow-hidden">
+            
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-green-500 to-green-600 text-white text-center py-6 px-6">
+                <h2 class="text-3xl font-bold flex items-center justify-center space-x-3">
+                    <span>নতুন প্রকল্প</span>
+                </h2>
+            </div>
+
+            <!-- Form Body -->
+            <div class="p-8">
+                <form method="post" class="space-y-6">
+                    
+                    <!-- Name Field -->
+                    <div class="transform transition-all duration-300 hover:scale-[1.01]">
+                        <label class="block text-gray-800 font-semibold mb-2 text-lg">নাম</label>
+                        <input 
+                            type="text" 
+                            name="name" 
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-500 focus:ring-4 focus:ring-green-100 focus:scale-[1.02] transition-all duration-300 outline-none text-lg hover:border-gray-300"
+                            placeholder="প্রকল্পের নাম"
+                            required>
+                    </div>
+
+                    <!-- Type Field -->
+                    <div class="transform transition-all duration-300 hover:scale-[1.01]">
+                        <label class="block text-gray-800 font-semibold mb-2 text-lg">প্রকার</label>
+                        <div class="relative">
+                            <select 
+                                name="type" 
+                                id="projectType"
+                                class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-500 focus:ring-4 focus:ring-green-100 focus:scale-[1.02] transition-all duration-300 outline-none text-lg appearance-none bg-white hover:border-gray-300 cursor-pointer">
+                                <option value="goat"> ছাগল</option>
+                                <option value="cow"> গরু</option>
+                                <option value="duck"> হাঁস</option>
+                                <option value="rice"> শস্য</option>
+                            </select>
+                            <div class="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none">
+                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Purchase Date Field -->
+                    <div class="transform transition-all duration-300 hover:scale-[1.01]">
+                        <label class="block text-gray-800 font-semibold mb-2 text-lg">ক্রয় তারিখ</label>
+                        <input 
+                            type="date" 
+                            name="purchase_date" 
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-500 focus:ring-4 focus:ring-green-100 focus:scale-[1.02] transition-all duration-300 outline-none text-lg hover:border-gray-300"
+                            required>
+                    </div>
+
+                    <!-- Weight Field -->
+                    <div id="weightField" class="transform transition-all duration-400 hover:scale-[1.01]">
+                        <label class="block text-gray-800 font-semibold mb-2 text-lg">বর্তমান ওজন (কেজি)</label>
+                        <input 
+                            type="number" 
+                            step="0.1" 
+                            name="weight" 
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-500 focus:ring-4 focus:ring-green-100 focus:scale-[1.02] transition-all duration-300 outline-none text-lg hover:border-gray-300"
+                            placeholder="যেমন: 12.5">
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button 
+                        type="submit"
+                        class="w-full mt-8 px-6 py-4 bg-gradient-to-r from-green-500 to-green-600 text-white text-xl font-bold rounded-2xl shadow-lg hover:shadow-2xl hover:-translate-y-1 active:scale-95 transition-all duration-300">
+                        তৈরি করুন
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+  const typeSelect = document.getElementById("projectType");
+  const weightField = document.getElementById("weightField");
+  const weightInput = weightField.querySelector("input");
+
+  function toggleWeight() {
+    if (typeSelect.value === "rice") {
+      weightField.style.opacity = "0";
+      weightField.style.transform = "scale(0.95)";
+      setTimeout(() => {
+        weightField.style.display = "none";
+      }, 300);
+      weightInput.required = false;
+      weightInput.value = 0;
+    } else {
+      weightField.style.display = "block";
+      setTimeout(() => {
+        weightField.style.opacity = "1";
+        weightField.style.transform = "scale(1)";
+      }, 50);
+      weightInput.required = true;
+    }
+  }
+
+  typeSelect.addEventListener("change", toggleWeight);
+  toggleWeight();
+</script>
+{% endblock %}

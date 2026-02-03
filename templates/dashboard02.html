@@ -1,0 +1,548 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.name }} ড্যাশবোর্ড{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css">
+<style>
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateX(-20px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes glow {
+        0%, 100% { box-shadow: 0 0 20px rgba(8, 101, 53, 0.3); }
+        50% { box-shadow: 0 0 30px rgba(20, 120, 33, 0.5); }
+    }
+    @keyframes shimmer {
+        0% { background-position: -1000px 0; }
+        100% { background-position: 1000px 0; }
+    }
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+    
+    .fade-up { 
+        animation: fadeUp 0.8s ease-out; 
+    }
+    .slide-in { 
+        animation: slideIn 0.6s ease-out; 
+    }
+    .hover-lift { 
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+    }
+    .hover-lift:hover { 
+        transform: translateY(-4px); 
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12); 
+    }
+    
+    .phase-preview img { 
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+    }
+    .phase-preview img:hover { 
+        transform: scale(1.08) rotate(2deg); 
+    }
+    
+    .gradient-border {
+        position: relative;
+        background: linear-gradient(white, white) padding-box,
+                    linear-gradient(135deg, #167b34 0%, #197c44 100%) border-box;
+        border: 2px solid transparent;
+    }
+    
+    .glass-effect {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+    
+    /* Shimmer effect for cards */
+    .card-shimmer {
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .card-shimmer::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        animation: shimmer 3s infinite;
+    }
+    
+    /* Progress bar animation */
+    @keyframes progressFill {
+        from { width: 0%; }
+    }
+    
+    .progress-animate {
+        animation: progressFill 1.5s ease-out;
+    }
+    
+    /* Task card hover effect */
+    .task-card {
+        transition: all 0.3s ease;
+    }
+    
+    .task-card:hover {
+        transform: translateX(4px);
+    }
+    
+    /* Accordion smooth transition */
+    .accordion-content {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        max-height: 0;
+        overflow: hidden;
+    }
+    
+    .accordion-content.open {
+        max-height: 5000px;
+    }
+    
+    /* Floating badge animation */
+    .floating-badge {
+        animation: bounce 2s ease-in-out infinite;
+    }
+    
+    /* Icon rotate on hover */
+    .icon-rotate {
+        transition: transform 0.3s ease;
+    }
+    
+    .icon-rotate:hover {
+        transform: rotate(360deg);
+    }
+    
+    /* Enhanced button ripple */
+    .btn-ripple-effect {
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .btn-ripple-effect::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+    }
+    
+    .btn-ripple-effect:active::after {
+        width: 300px;
+        height: 300px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    
+    <!-- Top Info Card -->
+    {% if project.weight != 0 %}
+    <div class="relative overflow-hidden bg-gradient-to-br from-emerald-500 via-green-500 to-teal-600 rounded-3xl shadow-2xl p-8 mb-6 text-white fade-up card-shimmer">
+        <!-- Decorative Elements -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32"></div>
+        <div class="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full -ml-24 -mb-24"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-white/5 rounded-full"></div>
+        
+        <div class="relative z-10">
+            <div class="flex items-start justify-between mb-6">
+                <div>
+                    <h5 class="text-3xl md:text-4xl font-bold mb-3 tracking-tight drop-shadow-lg">{{ project.name }}</h5>
+                    <span class="inline-block bg-white/20 backdrop-blur-sm px-5 py-2 rounded-full text-sm font-bold shadow-lg border border-white/30">{{ project.type }}</span>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-5 border border-white/20 hover:bg-white/20 transition-all hover-lift">
+                    <p class="text-white/80 text-sm mb-2 font-medium">প্রজেক্ট দিবস</p>
+                    <p class="text-4xl font-black">{{ days }}</p>
+                    <p class="text-white/60 text-xs mt-1">দিন সম্পন্ন</p>
+                </div>
+                <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-5 border border-white/20 hover:bg-white/20 transition-all hover-lift">
+                    <p class="text-white/80 text-sm mb-2 font-medium">বর্তমান ওজন</p>
+                    <p class="text-4xl font-black">{{ project.weight }} <span class="text-2xl">কেজি</span></p>
+                    <p class="text-white/60 text-xs mt-1">লক্ষ্য: {{ project.target }} কেজি</p>
+                </div>
+            </div>
+            
+            {% if show_weight_input %}
+            <form method="post" action="{{ url_for('update_weight', pid=project._id) }}" class="mt-4">
+                <div class="flex gap-3">
+                    <input type="number" step="0.1" name="weight" 
+                           class="flex-1 px-5 py-4 rounded-2xl text-gray-800 text-lg font-semibold focus:ring-4 focus:ring-white/40 border-0 shadow-xl" 
+                           placeholder="নতুন ওজন লিখুন (কেজি)" required>
+                    <button class="btn-ripple-effect px-8 py-4 bg-white text-green-600 hover:bg-white/95 rounded-2xl font-bold transition-all shadow-xl hover:shadow-2xl hover:scale-105 border-2 border-white/50">
+                        <span class="flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                            আপডেট করুন
+                        </span>
+                    </button>
+                </div>
+            </form>
+            {% else %}
+            <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-5 mt-4 border border-white/30 hover:bg-white/20 transition-all">
+                <div class="flex items-center gap-4">
+                    <div class="flex-1">
+                        <p class="text-white/90 text-sm font-medium">পরবর্তী ওজন আপডেট</p>
+                        <p class="text-xl font-bold">{{ days_left }} দিন বাকি</p>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Progress Bar Card -->
+    <div class="glass-effect rounded-3xl shadow-xl p-6 mb-6 border border-white/20 slide-in hover-lift">
+        <div class="flex items-center justify-between mb-5">
+            <h6 class="text-xl font-bold text-gray-800 flex items-center gap-3">
+                <span>ওজন অগ্রগতি</span>
+            </h6>
+            <span class="text-sm font-bold text-gray-600 bg-gradient-to-r from-gray-100 to-gray-200 px-5 py-2.5 rounded-full shadow-md">
+                {{ project.weight }} / {{ project.target }} kg
+            </span>
+        </div>
+        <div class="relative w-full h-8 bg-gradient-to-r from-gray-100 to-gray-200 rounded-full overflow-hidden shadow-inner">
+            {% set progress_width = (project.weight / project.target * 100) | round(1) %}
+            <div class="absolute top-0 left-0 h-full bg-gradient-to-r from-emerald-400 via-green-500 to-teal-500 rounded-full transition-all duration-1000 ease-out shadow-lg progress-animate" 
+                 style="width: {{ progress_width }}%">
+                <div class="absolute inset-0 bg-white/20 animate-pulse"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer"></div>
+            </div>
+            <div class="absolute inset-0 flex items-center justify-center text-sm font-bold text-gray-700 drop-shadow">
+                {{ progress_width }}%
+            </div>
+        </div>
+        <div class="flex justify-between mt-3 text-xs text-gray-500 font-medium">
+            <span>শুরু: 0 kg</span>
+            <span>লক্ষ্য: {{ project.target }} kg</span>
+        </div>
+    </div>
+
+    <!-- Tasks & Photos Form -->
+    <form method="post" action="{{ url_for('save_tasks', pid=project._id) }}">
+        <div class="space-y-5">
+            {% for phase_dict in schedule %}
+            {% set phase = phase_dict.phase %}
+            
+            <!-- Phase Accordion -->
+            <div class="glass-effect rounded-3xl shadow-xl overflow-hidden border border-white/20 hover-lift">
+                <button type="button" 
+                        class="w-full {% if phase == 'goat' %}bg-gradient-to-r from-emerald-50 to-green-50 text-green-900{% elif phase == 'cow' %}bg-gradient-to-r from-amber-50 to-yellow-50 text-amber-900{% elif phase == 'duck' %}bg-gradient-to-r from-blue-50 to-sky-50 text-blue-900{% elif phase == 'rice' %}bg-gradient-to-r from-yellow-50 to-orange-50 text-orange-900{% endif %} font-bold text-xl p-6 text-left flex items-center justify-between accordion-btn transition-all group border-b-2 border-white/50" 
+                        data-target="{{ phase }}">
+                    <div class="flex items-center gap-4">
+                        <span class="w-10 h-10 rounded-xl {% if phase == 'goat' %}bg-green-200 text-green-700{% elif phase == 'cow' %}bg-amber-200 text-amber-700{% elif phase == 'duck' %}bg-blue-200 text-blue-700{% elif phase == 'rice' %}bg-orange-200 text-orange-700{% endif %} flex items-center justify-center font-black">
+                            {% if phase == 'goat' %}{% elif phase == 'cow' %}{% elif phase == 'duck' %}{% elif phase == 'rice' %}{% endif %}
+                        </span>
+                        <span>{{ phase|title }}</span>
+                    </div>
+                    <svg class="w-7 h-7 transform transition-all duration-300 group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+                
+                <div id="{{ phase }}" class="accordion-content">
+                    <!-- Tasks List -->
+                    <div class="p-5 space-y-4 bg-gradient-to-br from-white to-gray-50">
+                        {% for t in phase_dict.tasks %}
+                        {% set key = phase + '.' + loop.index0|string %}
+                        {% set done_flag = today_done.get(key, False) %}
+                        
+                        <div class="relative group task-card">
+                            <!-- Task Card -->
+                            <div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 border-2 {% if done_flag %}border-green-300 bg-green-50/50{% else %}border-gray-200 hover:border-blue-300{% endif %}">
+                                <!-- Task Number Badge -->
+                                <div class="absolute -top-3 -left-3 w-11 h-11 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 rounded-2xl flex items-center justify-center text-white text-lg font-black shadow-xl transform group-hover:scale-110 group-hover:rotate-12 transition-all border-2 border-white">
+                                    {{ loop.index }}
+                                </div>
+                                
+                                <div class="flex justify-between items-start gap-4 ml-8">
+                                    <div class="flex-1">
+                                        <!-- Task Description -->
+                                        <div class="font-bold text-gray-900 text-lg mb-4 leading-relaxed {% if done_flag %}line-through text-gray-500{% endif %}">
+                                            {{ t.description }}
+                                        </div>
+                                        
+                                        <!-- Time Badge -->
+                                        <div class="inline-flex items-center gap-2 bg-gradient-to-r from-blue-50 to-indigo-50 px-4 py-2.5 rounded-xl border-2 border-blue-200 shadow-sm">
+                                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                            </svg>
+                                            <span class="text-blue-700 font-bold text-sm">{{ t.time_range }}</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Action Buttons -->
+                                    <div class="flex flex-col gap-2.5">
+                                        <input type="radio" name="done_{{ key }}" value="" class="hidden" {{ 'checked' if not done_flag else '' }}>
+                                        
+                                        <input type="radio" name="done_{{ key }}" id="yes_{{ key }}" value="yes" class="peer/yes hidden" {{ 'checked' if done_flag else '' }}>
+                                        <label for="yes_{{ key }}" 
+                                               class="cursor-pointer px-6 py-3.5 rounded-2xl border-2 border-green-400 bg-white text-green-600 hover:bg-green-50 peer-checked/yes:bg-gradient-to-br peer-checked/yes:from-green-500 peer-checked/yes:to-emerald-600 peer-checked/yes:text-white peer-checked/yes:shadow-2xl peer-checked/yes:scale-110 peer-checked/yes:border-green-600 transition-all font-bold text-lg flex items-center justify-center min-w-[65px] hover-lift">
+                                            <span class="text-2xl">✓</span>
+                                        </label>
+                                        
+                                        <input type="radio" name="done_{{ key }}" id="no_{{ key }}" value="no" class="peer/no hidden">
+                                        <label for="no_{{ key }}" 
+                                               class="cursor-pointer px-6 py-3.5 rounded-2xl border-2 border-red-400 bg-white text-red-600 hover:bg-red-50 peer-checked/no:bg-gradient-to-br peer-checked/no:from-red-500 peer-checked/no:to-rose-600 peer-checked/no:text-white peer-checked/no:shadow-2xl peer-checked/no:scale-110 peer-checked/no:border-red-600 transition-all font-bold text-lg flex items-center justify-center min-w-[65px] hover-lift">
+                                            <span class="text-2xl">✗</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <!-- Completion Badge -->
+                                {% if done_flag %}
+                                <div class="absolute -top-2 -right-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white px-5 py-2 rounded-full text-xs font-bold shadow-xl floating-badge border-2 border-white">
+                                    সম্পন্ন ✓
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Photo Upload Section -->
+                    <div class="p-6 border-t-2 border-gray-200 bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50">
+                        <input type="hidden" class="phase-upload-phase" value="{{ phase }}">
+                        <label class="flex items-center gap-3 text-base font-bold text-gray-700 mb-4">
+                            <span class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center text-white text-xl shadow-lg">📸</span>
+                            <span>এই ধাপের ছবি আপলোড করুন</span>
+                        </label>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="file" 
+                                   class="phase-upload-files flex-1 text-sm text-gray-600 file:mr-4 file:py-4 file:px-8 file:rounded-2xl file:border-0 file:font-bold file:bg-gradient-to-r file:from-blue-500 file:to-purple-600 file:text-white hover:file:from-blue-600 hover:file:to-purple-700 file:cursor-pointer file:shadow-xl hover:file:shadow-2xl file:transition-all hover:file:scale-105" 
+                                   multiple accept="image/*">
+                            <button type="button" 
+                                    class="phase-upload-btn btn-ripple-effect bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white px-10 py-4 rounded-2xl font-bold shadow-xl hover:shadow-2xl hover:scale-105 transition-all border-2 border-green-400">
+                                <span class="flex items-center gap-2">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                                    </svg>
+                                    আপলোড করুন
+                                </span>
+                            </button>
+                        </div>
+                        
+                        <!-- Existing Photos Preview -->
+                        {% set photos = today_photos.get(phase, []) %}
+                        {% if photos %}
+                        <div class="phase-preview mt-5 grid grid-cols-2 sm:grid-cols-3 gap-4">
+                            {% for pic in photos %}
+                            <div class="relative group overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all border-2 border-white">
+                                <a href="{{ url_for('serve_image', file_id=pic) }}" data-lightbox="{{ today }}-{{ phase }}">
+                                    <img src="{{ url_for('serve_image', file_id=pic) }}" class="w-full h-32 object-cover">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                        <svg class="w-12 h-12 text-white transform group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+                                        </svg>
+                                    </div>
+                                </a>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <div class="phase-preview mt-5 p-6 bg-white/50 rounded-2xl border-2 border-dashed border-gray-300 text-center">
+                            <svg class="w-16 h-16 mx-auto text-gray-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                            <p class="text-gray-500 font-medium">এখনও কোনো ছবি আপলোড করা হয়নি</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Save Button -->
+        <button type="submit" 
+                class="w-full bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 hover:from-blue-700 hover:via-blue-800 hover:to-indigo-800 text-white font-bold text-xl py-6 rounded-3xl shadow-2xl hover:shadow-3xl hover:scale-[1.02] transition-all mt-8 relative overflow-hidden group border-2 border-blue-400">
+            <span class="relative z-10 flex items-center justify-center gap-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
+                </svg>
+                সংরক্ষণ করুন
+            </span>
+            <div class="absolute inset-0 bg-gradient-to-r from-white/0 via-white/30 to-white/0 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+        </button>
+    </form>
+
+    <!-- Comment Box -->
+    <div class="glass-effect rounded-3xl shadow-xl mt-8 overflow-hidden border border-white/20">
+        <div class="bg-gradient-to-r from-indigo-100 via-purple-100 to-pink-100 px-6 py-5 flex items-center gap-4 border-b-2 border-purple-200">
+            <span class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg">💬</span>
+            <div>
+                <span class="font-bold text-gray-800 text-lg block">আজকের মন্তব্য</span>
+                <span class="text-sm text-gray-600">{{ today }}</span>
+            </div>
+        </div>
+        <div class="p-6">
+            <!-- Existing Comments -->
+            {% set comments = project.get("comments", {}).get(today, []) %}
+            {% if comments %}
+            <div class="space-y-4 mb-6">
+                {% for c in comments %}
+                <div class="bg-gradient-to-br from-white to-gray-50 p-5 rounded-2xl shadow-md border-2 border-gray-100 hover:shadow-xl hover:border-purple-200 transition-all hover-lift">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center text-white text-lg shadow-md">👤</span>
+                        <div>
+                            <small class="text-gray-500 font-semibold">{{ c.timestamp }}</small>
+                        </div>
+                    </div>
+                    <p class="text-gray-800 leading-relaxed ml-13 text-base">{{ c.text }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="bg-gradient-to-br from-gray-50 to-blue-50 p-8 rounded-2xl text-center mb-6 border-2 border-dashed border-gray-300">
+                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                    <span class="text-4xl">💭</span>
+                </div>
+                <p class="text-gray-600 font-semibold text-lg">এখনও কোনো মন্তব্য নেই</p>
+                <p class="text-gray-500 text-sm mt-2">নিচে আপনার প্রথম মন্তব্য যোগ করুন</p>
+            </div>
+            {% endif %}
+            
+            <!-- Comment Form -->
+            <form method="POST" action="{{ url_for('add_comment', pid=project._id) }}" class="space-y-4">
+                <input type="hidden" name="date" value="{{ today }}">
+                <textarea class="w-full border-2 border-gray-200 rounded-2xl p-5 text-base focus:ring-4 focus:ring-purple-500/20 focus:border-purple-500 transition-all resize-none shadow-sm hover:border-purple-300" 
+                          name="comment" rows="4" 
+                          placeholder="আপনার মন্তব্য লিখুন..." required></textarea>
+                <button type="submit" 
+                        class="btn-ripple-effect bg-gradient-to-r from-green-600 via-white-600 to-green-600 hover:from-green-700 hover:via-green-700 hover:to-green-700 text-white px-10 py-4 rounded-2xl font-bold shadow-xl hover:shadow-2xl hover:scale-105 transition-all border-2 border-green-400">
+                    <span class="flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        মন্তব্য যোগ করুন
+                    </span>
+                </button>
+            </form>
+        </div>
+    </div>
+    <div class="mb-6 mt-6 fade-up">
+    <button onclick="history.back()"
+            class="w-full justify-center inline-flex items-center gap-3 px-6 py-3 rounded-2xl
+                   bg-white/90 backdrop-blur-md
+                   text-gray-800 font-bold
+                   shadow-lg hover:shadow-2xl
+                   border border-gray-200
+                   hover:-translate-x-1 hover:scale-105
+                   transition-all hover-lift">
+
+        <svg class="w-5 h-5 icon-rotate" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 19l-7-7 7-7" />
+        </svg>
+
+        ফিরে যান
+    </button>
+</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+<script>
+    // Accordion functionality with smooth animation
+    document.querySelectorAll('.accordion-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const target = document.getElementById(btn.dataset.target);
+            const icon = btn.querySelector('svg');
+            
+            // Toggle content visibility
+            if (target.classList.contains('hidden')) {
+                target.classList.remove('hidden');
+                target.classList.add('open');
+                icon.classList.add('rotate-180');
+            } else {
+                target.classList.remove('open');
+                setTimeout(() => {
+                    target.classList.add('hidden');
+                }, 300);
+                icon.classList.remove('rotate-180');
+            }
+        });
+    });
+
+    // Photo upload with server upload and loading state
+    document.addEventListener('click', e => {
+        if (!e.target.closest('.phase-upload-btn')) return;
+        
+        const btn = e.target.closest('.phase-upload-btn');
+        const box = btn.closest('.p-6');
+        const phase = box.querySelector('.phase-upload-phase').value;
+        const fileInput = box.querySelector('.phase-upload-files');
+        const files = fileInput.files;
+        
+        if (!files.length) {
+            alert('ছবি নির্বাচন করুন');
+            return;
+        }
+
+        // Show loading state
+        const originalHTML = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = `
+            <span class="flex items-center justify-center gap-2">
+                <svg class="w-5 h-5 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                আপলোড হচ্ছে...
+            </span>
+        `;
+
+        // Upload to server
+        const fd = new FormData();
+        fd.append('phase', phase);
+        Array.from(files).forEach(f => fd.append('photos', f));
+
+        fetch("{{ url_for('upload_photos', pid=project._id) }}", {
+            method: 'POST',
+            body: fd
+        })
+        .then(r => { 
+            if (!r.ok) throw new Error('আপলোড ব্যর্থ হয়েছে'); 
+            location.reload(); 
+        })
+        .catch(err => {
+            alert(err.message);
+            btn.disabled = false;
+            btn.innerHTML = originalHTML;
+        });
+    });
+
+    // Auto-expand first accordion on load
+    window.addEventListener('DOMContentLoaded', () => {
+        const firstAccordion = document.querySelector('.accordion-btn');
+        if (firstAccordion) {
+            firstAccordion.click();
+        }
+    });
+
+    // Add smooth scroll to save button
+    document.querySelector('button[type="submit"]').addEventListener('click', function(e) {
+        // Let form submit, then scroll to top
+        setTimeout(() => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 100);
+    });
+</script>
+{% endblock %}

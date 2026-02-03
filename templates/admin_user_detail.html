@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block title %}{{ user.name }} – Admin{% endblock %}
+{% block content %}
+
+<div class="container mt-4">
+  <h3 class="mb-4 text-white">{{ user.name }} <small class="text-white">({{ user.phone }})</small></h3>
+
+  {% for p in projects %}
+    {% set days = p.days or 0 %}
+
+    <div class="card mb-4">
+      <div class="card-header">
+        {{ p.name }} ({{ p.type }}) – দিন {{ days }} – ওজন {{ p.weight }} কেজি
+      </div>
+
+      <div class="accordion accordion-flush" id="acc-{{ p._id }}">
+        {% for phase_dict in p.schedule %}
+          {% set phase = phase_dict.phase %}
+
+          {% set today_done   = p.task_done.get(today, {}) %}
+          {% set today_photos = p.task_photo.get(today, {}).get(phase, []) %}
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#phase-{{ p._id }}-{{ phase }}">
+                {{ phase|title }}
+              </button>
+            </h2>
+
+            <div id="phase-{{ p._id }}-{{ phase }}"
+                 class="accordion-collapse collapse"
+                 data-bs-parent="#acc-{{ p._id }}">
+              <div class="accordion-body p-0">
+                <!-- Tasks -->
+                <ul class="list-group list-group-flush">
+                  {% for t in phase_dict.tasks %}
+                    {% set key = phase + '.' + loop.index0|string %}
+                    {% set is_done = today_done.get(key, False) %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center
+                               {{ 'list-group-item-success' if is_done else '' }}">
+                      <div>
+                        <div>{{ t.description }}</div>
+                        <small class="text-muted">{{ t.time_range }}</small>
+                      </div>
+                      <span class="badge bg-{{ 'success' if is_done else 'secondary' }}">
+                        {{ '✓' if is_done else '✗' }}
+                      </span>
+                    </li>
+                  {% endfor %}
+                </ul>
+
+                <!-- Photos (GridFS) -->
+                {% if today_photos %}
+                  <div class="p-2 border-top">
+                    <small class="text-muted">ছবি ({{ today_photos|length }}টি)</small>
+                    <div class="row g-1">
+                      {% for pic in today_photos %}
+                        <div class="col-3">
+                          <a href="{{ url_for('serve_image', file_id=pic) }}"
+                             data-lightbox="{{ today }}-{{ p._id }}-{{ phase }}">
+                            <img src="{{ url_for('serve_image', file_id=pic) }}"
+                                 class="img-fluid rounded">
+                          </a>
+                        </div>
+                      {% endfor %}
+                    </div>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- Navigation footer -->
+      <div class="card-footer d-flex justify-content-between align-items-center">
+        {% if p.days > 1 %}
+          <a class="btn btn-success btn-sm text-white"
+             href="{{ url_for('admin_user_days', uid=user._id, pid=p._id, day=p.days-1) }}">
+            &larr; Previous day
+          </a>
+        {% else %}
+          <span></span>
+        {% endif %}
+
+        {% if p.days < p.today_day %}
+          <a class="btn btn-success btn-sm text-white"
+             href="{{ url_for('admin_user_days', uid=user._id, pid=p._id, day=p.days+1) }}">
+            Next day &rarr;
+          </a>
+        {% else %}
+          <span></span>
+        {% endif %}
+      </div>
+    </div>
+  {% else %}
+    <div class="card text-center p-4">
+      <p class="text-white">এই ব্যবহারকারীর কোন প্রকল্প নেই</p>
+    </div>
+  {% endfor %}
+
+  <!-- ===== GLOBAL COMMENTS ===== -->
+  <div class="card mt-5">
+    <div class="card-header text-white fw-semibold border-0 rounded-top"
+         style="background: linear-gradient(135deg, #00838f 0%, #26a69a 100%);">
+      💬 All Comments ({{ user.name }})
+    </div>
+    <div class="card-body">
+      {% set all_comments = [] %}
+      {# collect every comment from every project #}
+      {% for p in projects %}
+        {% for day_str, c_list in p.get('comments', {}).items() %}
+          {% for c in c_list %}
+            {{ all_comments.append({
+                  'day': day_str,
+                  'project': p.name,
+                  'text': c.text,
+                  'ts': c.timestamp
+                }) or '' }}
+          {% endfor %}
+        {% endfor %}
+      {% endfor %}
+
+      {% if all_comments %}
+        <ul class="list-unstyled mb-0">
+          {% for c in all_comments | sort(attribute='day') %}
+            <li class="mb-2 p-2 border rounded bg-light">
+              <small class="fw-bold text-info">{{ c.day }}</small>
+              <small class="ms-2 text-muted">{{ c.project }}</small><br>
+              {{ c.text }}
+              <small class="float-end text-muted">{{ c.ts }}</small>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted mb-0">No comments yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

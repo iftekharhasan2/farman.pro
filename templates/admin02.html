@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}অ্যাডমিন ড্যাশবোর্ড{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+  <!-- NEW: quick links row -->
+  <div class="d-flex gap-2 mb-4 flex-wrap">
+    <a href="{{ url_for('admin_users') }}" class="btn btn-primary">
+      সকল ব্যবহারকারীর অগ্রগতি
+    </a>
+    <a href="{{ url_for('admin_search_work') }}" class="btn btn-primary">
+       Search Daily Work 
+    </a>
+  </div>
+</div>
+{% endblock %}
